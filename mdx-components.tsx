@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { SiteLink } from '@/components/site-link'
 import { WORK_IMAGES } from '@/lib/work-images'
 import { ImageCarousel } from '@/components/image-carousel'
+import { ReleaseGrid } from '@/components/release-grid'
 
 function Carousel({
   sources,
@@ -141,6 +142,7 @@ const components = {
   a: SiteLink,
   Cover,
   Carousel,
+  ReleaseGrid,
   YouTube,
   Vimeo,
   Bandcamp,
