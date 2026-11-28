@@ -23,6 +23,11 @@ import masksLed from '@/public/images/illuminated-heritage-masks/dsc04920.jpg'
 import masksTable from '@/public/images/illuminated-heritage-masks/dsc04983.jpg'
 import masksRoom from '@/public/images/illuminated-heritage-masks/dsc05118.jpg'
 import masksFinished from '@/public/images/illuminated-heritage-masks/dsc05263.jpg'
+import weregretBoth from '@/public/images/weregrettoinform-you/2026-11-27-both-post.png'
+import weregretBoth2 from '@/public/images/weregrettoinform-you/2026-11-27-both-post-2.png'
+import weregretBackground50 from '@/public/images/weregrettoinform-you/2026-11-28-background-variant-50.png'
+import weregretBackground30 from '@/public/images/weregrettoinform-you/2026-11-28-background-variant-30.png'
+import weregretBackground57 from '@/public/images/weregrettoinform-you/2026-11-28-background-variant-57.png'
 
 // Static imports give Next.js the real image dimensions without runtime file reads.
 export const WORK_IMAGES: Record<
@@ -64,6 +69,26 @@ export const WORK_IMAGES: Record<
   'illuminated-heritage-masks/dsc05263.jpg': {
     image: masksFinished,
     alt: 'A participant wears a cylindrical cardboard mask illuminated by a blue LED',
+  },
+  'weregrettoinform-you/2026-11-28-background-variant-50.png': {
+    image: weregretBackground50,
+    alt: 'A rejection email render with a roughly even balance of blocked and invisible text',
+  },
+  'weregrettoinform-you/2026-11-27-both-post.png': {
+    image: weregretBoth,
+    alt: 'A rejection email render combining blocked text and invisible text',
+  },
+  'weregrettoinform-you/2026-11-27-both-post-2.png': {
+    image: weregretBoth2,
+    alt: 'A second rejection email render combining blocked text and invisible text',
+  },
+  'weregrettoinform-you/2026-11-28-background-variant-30.png': {
+    image: weregretBackground30,
+    alt: 'A rejection email render with more invisible text than blocked text',
+  },
+  'weregrettoinform-you/2026-11-28-background-variant-57.png': {
+    image: weregretBackground57,
+    alt: 'A rejection email render with slightly more blocked text than invisible text',
   },
   'alvin-lucier-hero_display_horizontal.jpg': {
     image: alvin,
