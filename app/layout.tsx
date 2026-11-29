@@ -14,8 +14,21 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(WEBSITE_URL),
-  title: 'Casey Anderson - Work',
+  title: {
+    default: 'Casey Anderson',
+    template: '%s | Casey Anderson',
+  },
   description: 'A portfolio site for Los Angeles artist Casey Anderson',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Casey Anderson',
+    images: ['/cover.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/cover.jpg'],
+  },
 }
 
 const geist = Geist({

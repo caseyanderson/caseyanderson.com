@@ -5,6 +5,7 @@ order: 2
 ---
 
 import { getWorkMetadata } from '@/lib/get-work'
+import cover from '@/public/images/sankofa-red-vision-reopening.jpg'
 
 export const metadata = getWorkMetadata('leimert-phone-company')
 
@@ -12,7 +13,8 @@ export const metadata = getWorkMetadata('leimert-phone-company')
 with Ben Caldwell/[KAOS Network](https://www.kaosnetworkz.com/) and Wesley Groves, 2024 - present
 
 <Cover
-  src="sankofa-red-vision-reopening.jpg"
+  image={{ ...cover, width: 3000, height: 4000 }}
+  alt="Sankofa Red payphone with its red handset outside KAOS Network during the November 2026 Vision Theatre grand reopening celebration"
   caption="Sankofa Red outside KAOS Network during the November 2026 Vision Theatre grand reopening celebration"
 />
 

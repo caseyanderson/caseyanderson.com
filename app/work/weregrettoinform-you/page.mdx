@@ -5,6 +5,12 @@ order: 4
 ---
 
 import { getWorkMetadata } from '@/lib/get-work'
+import cover from '@/public/images/weregrettoinform-you/2026-11-29-background-set-two-50.png'
+import three62 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-three-62.png'
+import three50 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-three-50.png'
+import two71 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-two-71.png'
+import one0 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-one-0.png'
+import one50 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-one-50.png'
 
 export const metadata = getWorkMetadata('weregrettoinform-you')
 
@@ -12,7 +18,8 @@ export const metadata = getWorkMetadata('weregrettoinform-you')
 2026
 
 <Cover
-  src="weregrettoinform-you/2026-11-29-background-set-two-50.png"
+  image={cover}
+  alt="A rejection email render with negative words visible and background at 50 percent blocked, post format"
   caption="A rejection email render with negative words visible and the remaining text obscured"
 />
 
@@ -30,11 +37,26 @@ The [source is on GitHub](https://github.com/caseyanderson/weregrettoinform.you)
 
 <Carousel
   label="weregrettoinform.you examples"
-  sources={[
-    'weregrettoinform-you/2026-11-29-background-set-three-62.png',
-    'weregrettoinform-you/2026-11-29-background-set-three-50.png',
-    'weregrettoinform-you/2026-11-29-background-set-two-71.png',
-    'weregrettoinform-you/2026-11-29-background-set-one-0.png',
-    'weregrettoinform-you/2026-11-29-background-set-one-50.png',
+  slides={[
+    {
+      image: three62,
+      alt: 'A rejection email render with negative words visible and background at 62 percent blocked, post format',
+    },
+    {
+      image: three50,
+      alt: 'A rejection email render with negative words visible and background at 50 percent blocked, post format',
+    },
+    {
+      image: two71,
+      alt: 'A rejection email render with negative words visible and background at 71 percent blocked, post format',
+    },
+    {
+      image: one0,
+      alt: 'A rejection email render with negative words visible and background at 0 percent blocked, post format',
+    },
+    {
+      image: one50,
+      alt: 'A rejection email render with negative words visible and background at 50 percent blocked, post format',
+    },
   ]}
 />

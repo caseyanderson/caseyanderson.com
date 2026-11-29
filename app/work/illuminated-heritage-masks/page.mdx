@@ -5,6 +5,15 @@ order: 6
 ---
 
 import { getWorkMetadata } from '@/lib/get-work'
+import cover from '@/public/images/illuminated-heritage-masks/dsc05303.jpg'
+import materials from '@/public/images/illuminated-heritage-masks/00-dsc04879.jpg'
+import circuitHelp from '@/public/images/illuminated-heritage-masks/0-dsc05005.jpg'
+import demonstration from '@/public/images/illuminated-heritage-masks/dsc04865.jpg'
+import decorated from '@/public/images/illuminated-heritage-masks/dsc04870.jpg'
+import led from '@/public/images/illuminated-heritage-masks/dsc04920.jpg'
+import table from '@/public/images/illuminated-heritage-masks/dsc04983.jpg'
+import room from '@/public/images/illuminated-heritage-masks/dsc05118.jpg'
+import finished from '@/public/images/illuminated-heritage-masks/dsc05263.jpg'
 
 export const metadata = getWorkMetadata('illuminated-heritage-masks')
 
@@ -12,7 +21,8 @@ export const metadata = getWorkMetadata('illuminated-heritage-masks')
 with Ben Caldwell/[KAOS Network](https://www.kaosnetworkz.com/), Dara Caldwell-Ross, and Wesley Groves, April 5, 2025
 
 <Cover
-  src="illuminated-heritage-masks/dsc05303.jpg"
+  image={cover}
+  alt="A participant holds up a white mask with glowing LEDs that cast red light across their face"
   caption="Illuminated Heritage Masks at Octavia Lab · Photograph by Elizabeth Flores"
 />
 
@@ -25,15 +35,39 @@ Todd Lerew, curator of *No Prior Art*, helped connect our ongoing work at KAOS N
 <Carousel
   label="Illuminated Heritage Masks workshop photographs"
   credit="Photographs by Elizabeth Flores"
-  sources={[
-    'illuminated-heritage-masks/00-dsc04879.jpg',
-    'illuminated-heritage-masks/0-dsc05005.jpg',
-    'illuminated-heritage-masks/dsc04865.jpg',
-    'illuminated-heritage-masks/dsc04870.jpg',
-    'illuminated-heritage-masks/dsc04920.jpg',
-    'illuminated-heritage-masks/dsc04983.jpg',
-    'illuminated-heritage-masks/dsc05118.jpg',
-    'illuminated-heritage-masks/dsc05263.jpg',
+  slides={[
+    {
+      image: materials,
+      alt: 'Conductive tape, wires, scissors, and mask-making materials on a workshop table',
+    },
+    {
+      image: circuitHelp,
+      alt: 'Casey Anderson helps a participant assemble a small circuit at the workshop table',
+    },
+    {
+      image: demonstration,
+      alt: 'Casey Anderson demonstrates a white mask while addressing the workshop',
+    },
+    {
+      image: decorated,
+      alt: 'A participant holds a colorful decorated mask with long feathers',
+    },
+    {
+      image: led,
+      alt: 'A participant tests a glowing purple LED held between their fingers',
+    },
+    {
+      image: table,
+      alt: 'A workshop collaborator assists two participants with their mask-making materials',
+    },
+    {
+      image: room,
+      alt: 'Participants and facilitators work around tables inside Octavia Lab',
+    },
+    {
+      image: finished,
+      alt: 'A participant wears a cylindrical cardboard mask illuminated by a blue LED',
+    },
   ]}
 />
 

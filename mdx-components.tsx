@@ -1,53 +1,28 @@
 import type { MDXComponents } from 'mdx/types'
 import type { CSSProperties } from 'react'
-import Image from 'next/image'
+import Image, { type StaticImageData } from 'next/image'
 import { SiteLink } from '@/components/site-link'
-import { WORK_IMAGES } from '@/lib/work-images'
 import { ImageCarousel } from '@/components/image-carousel'
 import { ReleaseGrid } from '@/components/release-grid'
 
-function Carousel({
-  sources,
-  label,
-  credit,
-}: {
-  sources: string[]
-  label: string
-  credit?: string
-}) {
-  if (!sources.length || !label.trim()) {
-    throw new Error('Add images and a descriptive label to Carousel.')
-  }
-  const slides = sources.map((src) => {
-    const image = WORK_IMAGES[src]
-    if (!image) {
-      throw new Error(`Register "${src}" in lib/work-images.ts before using Carousel.`)
-    }
-    return image
-  })
-  return <ImageCarousel slides={slides} label={label} credit={credit} />
-}
-
 function Cover({
-  src,
+  image,
   alt,
   caption,
 }: {
-  src: string
-  alt?: string
+  image: StaticImageData
+  alt: string
   caption?: string
 }) {
-  const cover = WORK_IMAGES[src]
-  if (!cover) {
-    throw new Error(
-      `Register "${src}" in lib/work-images.ts before using Cover.`,
-    )
+  if (!alt.trim()) {
+    throw new Error('Add descriptive alt text to Cover.')
   }
+
   return (
     <figure style={{ margin: 0 }}>
       <Image
-        src={cover.image}
-        alt={alt ?? cover.alt}
+        src={image}
+        alt={alt}
         sizes="(max-width: 640px) calc(100vw - 32px), 608px"
         style={{ maxWidth: '100%', height: 'auto', display: 'block' }}
       />
@@ -141,7 +116,7 @@ function Bandcamp({
 const components = {
   a: SiteLink,
   Cover,
-  Carousel,
+  Carousel: ImageCarousel,
   ReleaseGrid,
   YouTube,
   Vimeo,

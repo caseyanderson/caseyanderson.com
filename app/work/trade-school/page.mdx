@@ -5,13 +5,25 @@ order: 5
 ---
 
 import { getWorkMetadata } from '@/lib/get-work'
+import cover from '@/public/images/TS-still-here.jpg'
+import soundSwap1 from '@/public/images/trade-school/events/sound-swap-1.jpg'
+import squaddaBEro3 from '@/public/images/trade-school/events/squadda-b-and-ero3.jpg'
+import workHurts from '@/public/images/trade-school/events/work-hurts.jpg'
+import ratskinRecords from '@/public/images/trade-school/events/ratskin-records.png'
+import soundSwap2 from '@/public/images/trade-school/events/sound-swap-2.jpg'
+import eroBeatAcademy from '@/public/images/trade-school/events/ero-beat-academy.jpg'
+import unwrinkledEar from '@/public/images/trade-school/events/unwrinkled-ear.jpg'
+import deathbombArc from '@/public/images/trade-school/events/deathbomb-arc.jpg'
+import workRules from '@/public/images/trade-school/events/work-rules.png'
+import workSucks from '@/public/images/trade-school/events/work-sucks.png'
+import soundSwap3 from '@/public/images/trade-school/events/sound-swap-3.png'
 
 export const metadata = getWorkMetadata('trade-school')
 
 # Trade School
 with [Arden Stern](https://www.typeandform.com/), July 2024 - May 2026
 
-<Cover src="TS-still-here.jpg" />
+<Cover image={cover} alt="Trade School" />
 
 [Trade School](https://www.gototradeschool.org/en) was a community arts center I co-founded with Arden Stern in July 2024. It was based on Hahamog’na land in the unincorporated area now known as Altadena, California. We started it to provide affordable, accessible space for workers across communities to gather, exhibit, play, perform, teach, and learn.
 
@@ -36,18 +48,51 @@ Our two monthly series were lofi_dena and Altadena Reading Club. [lofi_dena](htt
 
 <Carousel
   label="Trade School selected event posters"
-  sources={[
-    'trade-school/events/sound-swap-1.jpg',
-    'trade-school/events/squadda-b-and-ero3.jpg',
-    'trade-school/events/work-hurts.jpg',
-    'trade-school/events/ratskin-records.png',
-    'trade-school/events/sound-swap-2.jpg',
-    'trade-school/events/ero-beat-academy.jpg',
-    'trade-school/events/unwrinkled-ear.jpg',
-    'trade-school/events/deathbomb-arc.jpg',
-    'trade-school/events/work-rules.png',
-    'trade-school/events/work-sucks.png',
-    'trade-school/events/sound-swap-3.png',
+  slides={[
+    {
+      image: soundSwap1,
+      alt: 'Poster for the first Trade School Sound Swap on May 31, 2025',
+    },
+    {
+      image: squaddaBEro3,
+      alt: 'Poster for Squadda B and ERO3 aka EROZilla at Trade School',
+    },
+    {
+      image: workHurts,
+      alt: 'Poster for the Work Hurts zine making workshop at Trade School',
+    },
+    {
+      image: ratskinRecords,
+      alt: 'Poster for Ratskin Records presenting Trammell Burgon Magill Trio and Sehseiyah at Trade School',
+    },
+    {
+      image: soundSwap2,
+      alt: 'Poster for Trade School Sound Swap 2 on October 5, 2025',
+    },
+    {
+      image: eroBeatAcademy,
+      alt: 'Poster for ERO Beat Academy at Trade School',
+    },
+    {
+      image: unwrinkledEar,
+      alt: 'Poster for The Unwrinkled Ear presenting Lauren Sarah Hayes at Trade School',
+    },
+    {
+      image: deathbombArc,
+      alt: 'Poster for Deathbomb Arc at Trade School',
+    },
+    {
+      image: workRules,
+      alt: 'Poster for the Work Rules zine workshop on labor and law at Trade School',
+    },
+    {
+      image: workSucks,
+      alt: 'Poster for the Work Sucks zine workshop on burnout at Trade School',
+    },
+    {
+      image: soundSwap3,
+      alt: 'Poster for Trade School Sound Swap 3 on April 25, 2026',
+    },
   ]}
 />
 

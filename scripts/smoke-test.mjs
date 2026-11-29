@@ -4,6 +4,10 @@ import { performance } from 'node:perf_hooks'
 import matter from 'gray-matter'
 
 const base = new URL(process.argv[2] || 'http://localhost:3000')
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://caseyanderson.com'
+).replace(/\/$/, '')
+const siteOrigin = new URL(siteUrl).origin
 const workDirectory = new URL('../app/work/', import.meta.url)
 const slugs = (await readdir(workDirectory, { withFileTypes: true }))
   .filter((entry) => entry.isDirectory())
@@ -24,10 +28,9 @@ function checkLinks(html, path) {
   for (const [anchor, href] of html.matchAll(
     /<a\b[^>]*\bhref="([^"]*)"[^>]*>/g,
   )) {
-    const url = new URL(decodeHtml(href), 'https://caseyanderson.com')
+    const url = new URL(decodeHtml(href), siteUrl)
     const external =
-      /^https?:$/.test(url.protocol) &&
-      url.origin !== 'https://caseyanderson.com'
+      /^https?:$/.test(url.protocol) && url.origin !== siteOrigin
     if (external) {
       assert.match(
         anchor,
@@ -46,6 +49,37 @@ function checkLinks(html, path) {
   }
 }
 
+function checkHeadingHierarchy(html, path) {
+  const headings = [...html.matchAll(/<h([1-6])(?:\s[^>]*)?>/g)].map((match) =>
+    Number(match[1]),
+  )
+  assert.equal(headings[0], 1, `${path}: first heading must be h1`)
+  assert.equal(
+    headings.filter((level) => level === 1).length,
+    1,
+    `${path}: page must have exactly one h1`,
+  )
+  headings.forEach((level, index) => {
+    if (index > 0) {
+      assert.ok(
+        level <= headings[index - 1] + 1,
+        `${path}: skipped heading level`,
+      )
+    }
+  })
+}
+
+function countComponentImages(mdx, component) {
+  const blocks = [
+    ...mdx.matchAll(new RegExp(`<${component}\\b[\\s\\S]*?/>`, 'g')),
+  ]
+  return blocks.reduce(
+    (total, [block]) =>
+      total + [...block.matchAll(/\bimage[:=]/g)].length,
+    0,
+  )
+}
+
 async function get(path) {
   const start = performance.now()
   const response = await fetch(new URL(path, base))
@@ -57,7 +91,13 @@ async function get(path) {
 
 const home = await get('/')
 checkLinks(home, '/')
+checkHeadingHierarchy(home, '/')
 assert.ok(home.includes('Casey Anderson'), 'Homepage title is missing')
+const homeCanonical = home.match(/rel="canonical" href="([^"]+)"/)?.[1]
+assert.ok(
+  homeCanonical === siteUrl || homeCanonical === `${siteUrl}/`,
+  'Homepage canonical is missing or uses the wrong URL',
+)
 assert.ok(
   !home.includes('filter:blur(8px)'),
   'Homepage content is hidden by an entrance animation',
@@ -85,45 +125,27 @@ for (const slug of slugs) {
   )?.[1]
   assert.ok(title, `${path}: missing page title`)
   assert.ok(description, `${path}: missing page description`)
-  assert.equal(decodeHtml(title), `${data.title} — Casey Anderson`)
+  assert.equal(decodeHtml(title), `${data.title} | Casey Anderson`)
   assert.equal(decodeHtml(description), data.description)
-
-  const headings = [...html.matchAll(/<h([1-6])(?:\s[^>]*)?>/g)].map((match) =>
-    Number(match[1]),
+  assert.ok(
+    html.includes(`rel="canonical" href="${siteUrl}${path}"`),
+    `${path}: canonical is missing`,
   )
-  assert.equal(headings[0], 1, `${path}: project title must be h1`)
-  assert.equal(headings.filter((level) => level === 1).length, 1)
-  headings.forEach((level, index) => {
-    if (index > 0) {
-      assert.ok(
-        level <= headings[index - 1] + 1,
-        `${path}: skipped heading level`,
-      )
-    }
-  })
 
-  const expectedCovers = [...mdx.matchAll(/<Cover\b/g)].length
-  const carouselImages = [...mdx.matchAll(/<Carousel\b[\s\S]*?\/>/g)].flatMap(
-    ([carousel]) => {
-      const sources = carousel.match(/sources=\{\[([\s\S]*?)\]\}/)?.[1]
-      assert.ok(sources, `${path}: carousel needs an explicit sources array`)
-      return [...sources.matchAll(/'([^']+)'/g)].map((match) => match[1])
-    },
-  )
+  checkHeadingHierarchy(html, path)
+
+  const expectedCovers = countComponentImages(mdx, 'Cover')
+  const expectedCarouselSlides = countComponentImages(mdx, 'Carousel')
+  const expectedReleaseImages = countComponentImages(mdx, 'ReleaseGrid')
+  const expectedImages =
+    expectedCovers + expectedCarouselSlides + expectedReleaseImages
   const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0])
   assert.equal(
     images.length,
-    expectedCovers + carouselImages.length,
+    expectedImages,
     `${path}: unexpected image count`,
   )
-  for (const source of carouselImages) {
-    // Every slide should render on the server, including before JavaScript loads.
-    assert.ok(
-      images.some((image) => image.includes(source.split('/').pop().replace('.jpg', ''))),
-      `${path}: carousel image missing: ${source}`,
-    )
-  }
-  if (carouselImages.length) {
+  if (expectedCarouselSlides) {
     assert.match(html, /aria-roledescription="carousel"/)
     assert.match(html, /aria-label="Previous photo"/)
     assert.match(html, /aria-label="Next photo"/)
@@ -171,10 +193,7 @@ for (const slug of slugs) {
 }
 
 const sitemap = await get('/sitemap.xml')
-assert.ok(
-  sitemap.includes('https://caseyanderson.com'),
-  'Sitemap has wrong domain',
-)
+assert.ok(sitemap.includes(siteUrl), 'Sitemap has wrong domain')
 assert.ok(!sitemap.includes('nim-fawn'), 'Sitemap references template')
 for (const slug of slugs) {
   assert.ok(
@@ -183,7 +202,7 @@ for (const slug of slugs) {
   )
 }
 const robots = await get('/robots.txt')
-assert.ok(robots.includes('Sitemap: https://caseyanderson.com/sitemap.xml'))
+assert.ok(robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`))
 const redirect = await fetch(new URL('/blog/kaos-kids', base), {
   redirect: 'manual',
 })
@@ -195,5 +214,5 @@ assert.equal(
 const missing = await fetch(new URL('/work/this-page-does-not-exist', base))
 assert.equal(missing.status, 404)
 console.log(
-  `Passed: homepage, ${slugs.length} projects, frontmatter metadata, heading hierarchy, ${checkedImages.size} images, descriptive embeds with valid dimensions, sitemap, robots, redirect, and 404.`,
+  `Passed: homepage, ${slugs.length} projects, frontmatter metadata, heading hierarchy, ${checkedImages.size} images, descriptive embeds with valid dimensions, canonical URLs, sitemap, robots, redirect, and 404.`,
 )

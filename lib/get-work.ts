@@ -29,8 +29,9 @@ function getWorkPost(slug: string): WorkPost {
 export function getWorkMetadata(slug: string): Metadata {
   const post = getWorkPost(slug)
   return {
-    title: `${post.title} — Casey Anderson`,
+    title: post.title,
     description: post.description,
+    alternates: { canonical: post.link },
   }
 }
 

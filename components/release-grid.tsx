@@ -1,11 +1,11 @@
-import Image from 'next/image'
+import Image, { type StaticImageData } from 'next/image'
 import { SiteLink } from '@/components/site-link'
-import { WORK_IMAGES } from '@/lib/work-images'
 
 type Release = {
   number: string
   title: string
-  src: string
+  image: StaticImageData
+  alt: string
   href: string
 }
 
@@ -21,37 +21,30 @@ export function ReleaseGrid({
   }
 
   return (
-    <div
-      aria-label={label}
-      className="grid grid-cols-2 gap-1 md:grid-cols-3"
-    >
-      {releases.map((release) => {
-        const image = WORK_IMAGES[release.src]
-        if (!image) {
-          throw new Error(
-            `Register "${release.src}" in lib/work-images.ts before using ReleaseGrid.`,
-          )
-        }
-
-        return (
-          <div key={release.src}>
+    <section aria-labelledby="release-grid-heading">
+      <h2 id="release-grid-heading" className="sr-only">
+        {label}
+      </h2>
+      <ul className="m-0 grid list-none grid-cols-2 gap-1 p-0 md:grid-cols-3">
+        {releases.map((release) => (
+          <li key={release.number}>
             <SiteLink
               href={release.href}
               className="group block"
-              aria-label={`${release.number} ${release.title}, opens the a wave release page`}
+              aria-label={`${release.number} ${release.title}`}
             >
               <span className="block aspect-square">
                 <Image
-                  src={image.image}
-                  alt={image.alt}
+                  src={release.image}
+                  alt={release.alt}
                   className="h-full w-full object-contain transition-opacity group-hover:opacity-80"
                   sizes="(max-width: 767px) 50vw, 33vw"
                 />
               </span>
             </SiteLink>
-          </div>
-        )
-      })}
-    </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
