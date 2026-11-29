@@ -25,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Development output goes to `.next-dev`.
+Open http://localhost:3000. Development output goes to `.next-dev`; production output goes to `.next`.
 
 Optional Turbopack dev server:
 
@@ -34,6 +34,10 @@ npm run dev:turbo
 ```
 
 On Windows PowerShell, use `npm.cmd` in place of `npm` if needed.
+
+## Site URL
+
+Set `NEXT_PUBLIC_SITE_URL` when deploying to a different domain. If it is unset, the site uses `https://caseyanderson.com` for metadata, canonical URLs, robots.txt, sitemap.xml, and the smoke test.
 
 ## Checks
 
@@ -50,7 +54,7 @@ npm start -- --port 3002
 npm run test:smoke -- http://localhost:3002
 ```
 
-The smoke test needs a running server. It checks project pages, images, embeds, metadata, redirects, robots.txt, and sitemap.
+The smoke test needs a running server. It checks the homepage, project pages, heading hierarchy, images, embeds, metadata, canonical URLs, redirects, robots.txt, and sitemap.
 
 ## Content editing
 

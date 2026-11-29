@@ -16,6 +16,7 @@ order: 1
 ---
 
 import { getWorkMetadata } from '@/lib/get-work'
+import cover from '@/public/images/project.jpg'
 
 export const metadata = getWorkMetadata('your-project-slug')
 
@@ -25,7 +26,7 @@ Your content here.
 
 ## A section within the project
 
-<Cover src="project.jpg" alt="A description of the image" />
+<Cover image={cover} alt="A description of the image" />
 ```
 
 Lower `order` numbers appear first on the homepage. The homepage and sitemap
@@ -33,6 +34,7 @@ automatically discover project folders; there is no separate list to maintain.
 Use your folder name in `getWorkMetadata('your-project-slug')`. This exports
 Next.js page metadata using the existing frontmatter title and description,
 so the browser tab/search metadata and homepage list share one source.
+The root layout adds the `| Casey Anderson` suffix through a title template.
 Frontmatter is not displayed as page content.
 
 Use one `#` heading for the project title, `##` for sections, and `###` for
@@ -42,40 +44,74 @@ subsections. Their visual sizes and spacing are controlled by
 ## Add an image
 
 1. Put the original in `public/images`.
-2. Import it and add its filename/default alternative text to `lib/work-images.ts`.
-   Follow one of the existing entries.
-3. Use `<Cover src="filename.jpg" />` in the MDX page. Override the default text
-   with `alt="..."` if appropriate; use `alt=""` only for decorative images.
+2. Import it directly in the MDX page.
+3. Use `<Cover image={cover} alt="A description" />` in the page. Use `alt=""`
+   only for decorative images.
 
 Static imports supply the real width and height, preventing layout jumps.
 Next.js generates responsive optimized images on demand; SVGs stay as SVGs.
 The first request for a new optimized image may take longer than later requests.
-Original files remain available under `/images/filename.jpg`.
+Original files remain available under their `/images/...` URLs.
+
+If an image needs a corrected size because of EXIF orientation, spread the
+import where it is used:
+
+```mdx
+<Cover
+  image={{ ...cover, width: 3000, height: 4000 }}
+  alt="A description of the image"
+/>
+```
 
 ## Image carousel
 
 Use `<Carousel>` when a project needs several related photos in one place.
-
-Every image must first be registered in `lib/work-images.ts`. Then add the carousel to the MDX page with an explicit `sources` array:
+Import each image directly in the MDX page and pass an explicit `slides` array.
 
 ```mdx
+import first from '@/public/images/project/first.jpg'
+import second from '@/public/images/project/second.jpg'
+
 <Carousel
-  label="Illuminated Heritage Masks workshop photographs"
-  credit="Photographs by Elizabeth Flores"
-  sources={[
-    'illuminated-heritage-masks/dsc04865.jpg',
-    'illuminated-heritage-masks/dsc04870.jpg',
-    'illuminated-heritage-masks/dsc04920.jpg'
+  label="Project photographs"
+  credit="Photographs by Name"
+  slides={[
+    { image: first, alt: 'A description of the first photo' },
+    { image: second, alt: 'A description of the second photo' }
   ]}
 />
 ```
 
 - `label` is required and names the carousel region for screen readers.
-- `sources` must be an explicit array of registered image filenames. The smoke test checks for this.
+- `slides` must be an explicit array of imported images with alternative text.
 - `credit` is optional and appears below the controls as a small caption.
-- Viewers can use the Previous and Next buttons, or left and right arrow keys when the photo area has focus.
+- The carousel uses Embla Carousel for scroll behavior. Viewers can use the
+  Previous and Next buttons, or left and right arrow keys when the photo area
+  has focus.
 - Slides use a 3:2 frame with `object-fit: contain`, so images are not cropped.
 - The carousel does not autoplay.
+
+## Release grid
+
+Use `<ReleaseGrid>` for a grid of linked release covers. Import each cover in
+the MDX page and pass it in the `releases` array.
+
+```mdx
+<ReleaseGrid
+  label="Release catalog"
+  releases={[
+    {
+      number: 'awp001',
+      title: 'Release title',
+      image: cover,
+      alt: 'Cover of awp001, Release title',
+      href: 'https://example.com/release'
+    }
+  ]}
+/>
+```
+
+The component adds a visually hidden section heading and list semantics.
 
 ## Embed media
 
