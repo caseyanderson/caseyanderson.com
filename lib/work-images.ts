@@ -23,11 +23,12 @@ import masksLed from '@/public/images/illuminated-heritage-masks/dsc04920.jpg'
 import masksTable from '@/public/images/illuminated-heritage-masks/dsc04983.jpg'
 import masksRoom from '@/public/images/illuminated-heritage-masks/dsc05118.jpg'
 import masksFinished from '@/public/images/illuminated-heritage-masks/dsc05263.jpg'
-import weregretBoth from '@/public/images/weregrettoinform-you/2026-11-27-both-post.png'
-import weregretBoth2 from '@/public/images/weregrettoinform-you/2026-11-27-both-post-2.png'
-import weregretBackground50 from '@/public/images/weregrettoinform-you/2026-11-28-background-variant-50.png'
-import weregretBackground30 from '@/public/images/weregrettoinform-you/2026-11-28-background-variant-30.png'
-import weregretBackground57 from '@/public/images/weregrettoinform-you/2026-11-28-background-variant-57.png'
+import weregretSetOne50 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-one-50.png'
+import weregretSetOne0 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-one-0.png'
+import weregretSetTwo50 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-two-50.png'
+import weregretSetTwo71 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-two-71.png'
+import weregretSetThree50 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-three-50.png'
+import weregretSetThree62 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-three-62.png'
 import releaseAwp022 from '@/public/images/awave/releases/awp022.jpg'
 import releaseAwp021 from '@/public/images/awave/releases/awp021.jpg'
 import releaseAwp018 from '@/public/images/awave/releases/awp018.jpg'
@@ -107,25 +108,29 @@ export const WORK_IMAGES: Record<
     image: masksFinished,
     alt: 'A participant wears a cylindrical cardboard mask illuminated by a blue LED',
   },
-  'weregrettoinform-you/2026-11-28-background-variant-50.png': {
-    image: weregretBackground50,
-    alt: 'A rejection email render with a roughly even balance of blocked and invisible text',
+  'weregrettoinform-you/2026-11-29-background-set-one-50.png': {
+    image: weregretSetOne50,
+    alt: 'A rejection email render with negative words visible and background at 50 percent blocked, post format',
   },
-  'weregrettoinform-you/2026-11-27-both-post.png': {
-    image: weregretBoth,
-    alt: 'A rejection email render combining blocked text and invisible text',
+  'weregrettoinform-you/2026-11-29-background-set-one-0.png': {
+    image: weregretSetOne0,
+    alt: 'A rejection email render with negative words visible and background at 0 percent blocked, post format',
   },
-  'weregrettoinform-you/2026-11-27-both-post-2.png': {
-    image: weregretBoth2,
-    alt: 'A second rejection email render combining blocked text and invisible text',
+  'weregrettoinform-you/2026-11-29-background-set-two-50.png': {
+    image: weregretSetTwo50,
+    alt: 'A rejection email render with negative words visible and background at 50 percent blocked, post format',
   },
-  'weregrettoinform-you/2026-11-28-background-variant-30.png': {
-    image: weregretBackground30,
-    alt: 'A rejection email render with more invisible text than blocked text',
+  'weregrettoinform-you/2026-11-29-background-set-two-71.png': {
+    image: weregretSetTwo71,
+    alt: 'A rejection email render with negative words visible and background at 71 percent blocked, post format',
   },
-  'weregrettoinform-you/2026-11-28-background-variant-57.png': {
-    image: weregretBackground57,
-    alt: 'A rejection email render with slightly more blocked text than invisible text',
+  'weregrettoinform-you/2026-11-29-background-set-three-50.png': {
+    image: weregretSetThree50,
+    alt: 'A rejection email render with negative words visible and background at 50 percent blocked, post format',
+  },
+  'weregrettoinform-you/2026-11-29-background-set-three-62.png': {
+    image: weregretSetThree62,
+    alt: 'A rejection email render with negative words visible and background at 62 percent blocked, post format',
   },
   'awave/releases/awp022.jpg': {
     image: releaseAwp022,
