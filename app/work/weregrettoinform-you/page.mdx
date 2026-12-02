@@ -5,12 +5,13 @@ order: 4
 ---
 
 import { getWorkMetadata } from '@/lib/get-work'
-import cover from '@/public/images/weregrettoinform-you/2026-11-29-background-set-two-50.png'
-import three62 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-three-62.png'
-import three50 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-three-50.png'
-import two71 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-two-71.png'
-import one0 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-one-0.png'
-import one50 from '@/public/images/weregrettoinform-you/2026-11-29-background-set-one-50.png'
+import cover from '@/public/images/weregrettoinform-you/2026-12-02-set-two-variant-1.png'
+import one1 from '@/public/images/weregrettoinform-you/2026-12-02-set-one-variant-1.png'
+import two2 from '@/public/images/weregrettoinform-you/2026-12-02-set-two-variant-2.png'
+import three1 from '@/public/images/weregrettoinform-you/2026-12-02-set-three-variant-1.png'
+import three3 from '@/public/images/weregrettoinform-you/2026-12-02-set-three-variant-3.png'
+import four2 from '@/public/images/weregrettoinform-you/2026-12-02-set-four-variant-2.png'
+import four3 from '@/public/images/weregrettoinform-you/2026-12-02-set-four-variant-3.png'
 
 export const metadata = getWorkMetadata('weregrettoinform-you')
 
@@ -19,8 +20,8 @@ export const metadata = getWorkMetadata('weregrettoinform-you')
 
 <Cover
   image={cover}
-  alt="A rejection email render with negative words visible and background at 50 percent blocked, post format"
-  caption="A rejection email render with negative words visible and the remaining text obscured"
+  alt="A rejection email composition with negative words visible and punctuation overlays; blocked 50 percent, symbol 50 percent, post format"
+  caption="A rejection email composition with negative words and selected punctuation visible"
 />
 
 Rejection is a normal part of life, particularly for artists. While most applications (for a fellowship, grant, job, etc.) are met with a denial, it is exhausting to receive a constant stream of "no's."
@@ -29,7 +30,7 @@ I've spent a lot of time this fall submitting applications. The torrent of rejec
 
 Over the last decade I have been teaching myself natural language processing (primarily via the Python project [NLTK](https://www.nltk.org/)) in order to work with language as a structurally significant material in my instruction-based performance work (my training is in music composition so I use the term "scores" here). This exploration has led to a growing body of tools for a series of operas as well as images and arrangements of text inspired by conceptual writing practices. [weregrettoinform.you](https://weregrettoinform.you) is an opportunity to channel the energy of "no's" into something creative that simultaneously supports prototyping new methods for processing / transforming language.
 
-The software keeps the shape of the original email and leaves words it identifies as negative visible. The rest of the body text disappears or is covered with black boxes.
+The software keeps the shape of the original email and leaves words it identifies as negative visible. The surrounding text disappears or is covered with black boxes, with optional overlays that reveal punctuation or render selected nouns, adjectives, verbs, and adverbs as distinct gray boxes.
 
 The [source is on GitHub](https://github.com/caseyanderson/weregrettoinform.you) with [posts on Instagram](https://www.instagram.com/fakecaseyanderson).
 
@@ -39,24 +40,28 @@ The [source is on GitHub](https://github.com/caseyanderson/weregrettoinform.you)
   label="weregrettoinform.you examples"
   slides={[
     {
-      image: three62,
-      alt: 'A rejection email render with negative words visible and background at 62 percent blocked, post format',
+      image: one1,
+      alt: 'Abstract composition of blocked and invisible rejection-email text; blocked 40 percent, post format',
     },
     {
-      image: three50,
-      alt: 'A rejection email render with negative words visible and background at 50 percent blocked, post format',
+      image: two2,
+      alt: 'Abstract rejection-email composition with punctuation overlays; blocked 33 percent, symbol 68 percent, post format',
     },
     {
-      image: two71,
-      alt: 'A rejection email render with negative words visible and background at 71 percent blocked, post format',
+      image: three1,
+      alt: 'Abstract rejection-email composition with punctuation and gray noun overlays; blocked 50 percent, symbol 50 percent, noun 32 percent, post format',
     },
     {
-      image: one0,
-      alt: 'A rejection email render with negative words visible and background at 0 percent blocked, post format',
+      image: three3,
+      alt: 'Abstract rejection-email composition with punctuation and gray noun overlays; blocked 65 percent, symbol 32 percent, noun 15 percent, post format',
     },
     {
-      image: one50,
-      alt: 'A rejection email render with negative words visible and background at 50 percent blocked, post format',
+      image: four2,
+      alt: 'Abstract rejection-email composition with punctuation and gray noun and adjective overlays; blocked 36 percent, symbol 31 percent, noun 11 percent, adjective 50 percent, post format',
+    },
+    {
+      image: four3,
+      alt: 'Abstract rejection-email composition with punctuation and gray noun and adjective overlays; blocked 69 percent, symbol 31 percent, noun 11 percent, adjective 2 percent, post format',
     },
   ]}
 />
