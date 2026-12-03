@@ -1,0 +1,30 @@
+---
+title: projectTemplate
+description: a SuperCollider toolset for live electronic music performance and multitrack recording, developed for my sound design and composition work for Meow Wolf
+order: 3.5
+---
+
+import { getWorkMetadata } from '@/lib/get-work'
+import cover from '@/public/images/project-template/performance-interface.png'
+
+export const metadata = getWorkMetadata('project-template')
+
+# projectTemplate
+August 2026 - present
+
+<Cover
+  image={cover}
+  alt="Twister and Spectra performance control panel with four sound sources, each with amplitude, activation, makeup gain, output trim, and metering controls"
+/>
+
+My electronic music and sound design practice is defined by performance: I design instruments. I prioritize live control even when the intended outcome is a fixed-media composition. I develop generative instruments in SuperCollider, experiment with them live, and record performances into REAPER. This is often followed by more granular editing and arranging but frequently leads back to design revisions.
+
+This performance-oriented workflow has almost always been dictated by the design constraints of a physical controller. Over the last two decades I have designed instruments around a Wacom Intuos 3 tablet, ROLI Lightpad Blocks, and, most recently, the MIDI Fighter Twister and Spectra.
+
+A central distinction in my design practice is between sustaining and fixed-duration sounds. I think of sustaining sounds as continuous textures that comprise the background of a work, and fixed-duration sounds as discrete musical events in the foreground. This metaphor guides both envelope selection and how I configure an instrument's controls. The Twister’s rotary encoders and the Spectra’s buttons support continuous parameter adjustment alongside triggering, sustaining, and releasing sounds.
+
+[projectTemplate](https://github.com/caseyanderson/projectTemplate) brings the tools supporting this practice into a reusable SuperCollider structure. It coordinates controller interfaces, sound definitions, source routing, gain staging, and recording-track setup, while keeping each piece’s instruments and musical behavior separate from the shared infrastructure. Prototype and performance configurations support the transition from developing an instrument to playing it.
+
+Companion tools include [midiFighterControllerPanel](https://github.com/caseyanderson/midiFighterControllerPanel) for performance controls, [gainStageDoctor](https://github.com/caseyanderson/gainStageDoctor) for routing and gain staging, and [reaperSessionBridge](https://github.com/caseyanderson/reaperSessionBridge) for REAPER recording-track setup.
+
+I developed the current version of this workflow for my sound design and composition work for Meow Wolf. Documentation will follow the opening of its upcoming Los Angeles show.
