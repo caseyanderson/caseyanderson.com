@@ -102,6 +102,67 @@ assert.ok(
   !home.includes('filter:blur(8px)'),
   'Homepage content is hidden by an entrance animation',
 )
+assert.ok(home.includes('href="/about"'), 'Homepage about link is missing')
+
+const about = await get('/about')
+checkLinks(about, '/about')
+checkHeadingHierarchy(about, '/about')
+const aboutTitle = about.match(/<title>([^<]*)<\/title>/)?.[1]
+assert.equal(decodeHtml(aboutTitle ?? ''), 'about | Casey Anderson')
+const aboutDescription = about.match(
+  /<meta name="description" content="([^"]*)"/,
+)?.[1]
+assert.equal(
+  decodeHtml(aboutDescription ?? ''),
+  'Biography and background for Casey Anderson',
+)
+assert.ok(
+  about.includes(`rel="canonical" href="${siteUrl}/about"`),
+  '/about: canonical is missing',
+)
+assert.ok(about.includes('>about</h1>'), '/about: lowercase heading is missing')
+assert.ok(
+  about.includes('Photograph by Elizabeth Flores'),
+  '/about: photo credit is missing',
+)
+assert.ok(
+  about.includes('DCA Cultural Trailblazer'),
+  '/about: DCA recognition is missing',
+)
+assert.ok(about.includes('2025'), '/about: DCA year is missing')
+const aboutBioLinks = [
+  'https://culture.lacity.gov/programs-and-initiatives/dca-cultural-trailblazers-2025',
+  'https://www.gototradeschool.org/en',
+  'https://betalevel.com/',
+  'https://machineproject.com/',
+  'https://www.awave.la/en',
+  'https://www.kaosnetworkz.com/',
+]
+for (const href of aboutBioLinks) {
+  assert.ok(about.includes(`href="${href}"`), `/about: missing link ${href}`)
+}
+const aboutImage = about.match(/<img\b[^>]*>/)?.[0]
+assert.ok(aboutImage, '/about: image is missing')
+assert.match(
+  aboutImage,
+  /alt="Casey Anderson demonstrates a white mask while addressing the workshop"/,
+  '/about: image alt text is missing',
+)
+assert.match(aboutImage, /\bwidth="\d+"/, '/about: image missing width')
+assert.match(aboutImage, /\bheight="\d+"/, '/about: image missing height')
+const aboutImageSrc = aboutImage
+  .match(/\bsrc="([^"]+)"/)?.[1]
+  .replaceAll('&amp;', '&')
+assert.ok(aboutImageSrc, '/about: image missing src')
+const aboutImageResponse = await fetch(new URL(aboutImageSrc, base), {
+  headers: { Accept: 'image/webp' },
+})
+assert.equal(aboutImageResponse.status, 200, `Image failed: ${aboutImageSrc}`)
+assert.match(
+  aboutImageResponse.headers.get('content-type') || '',
+  /^image\//,
+)
+checkedImages.add(aboutImageSrc)
 
 for (const slug of slugs) {
   assert.ok(home.includes(`/work/${slug}`), `Homepage link missing: ${slug}`)
@@ -195,6 +256,10 @@ for (const slug of slugs) {
 const sitemap = await get('/sitemap.xml')
 assert.ok(sitemap.includes(siteUrl), 'Sitemap has wrong domain')
 assert.ok(!sitemap.includes('nim-fawn'), 'Sitemap references template')
+assert.ok(
+  sitemap.includes(`${siteUrl}/about</loc>`),
+  'Sitemap entry missing: about',
+)
 for (const slug of slugs) {
   assert.ok(
     sitemap.includes(`/work/${slug}</loc>`),
@@ -214,5 +279,5 @@ assert.equal(
 const missing = await fetch(new URL('/work/this-page-does-not-exist', base))
 assert.equal(missing.status, 404)
 console.log(
-  `Passed: homepage, ${slugs.length} projects, frontmatter metadata, heading hierarchy, ${checkedImages.size} images, descriptive embeds with valid dimensions, canonical URLs, sitemap, robots, redirect, and 404.`,
+  `Passed: homepage, about page, ${slugs.length} projects, frontmatter metadata, heading hierarchy, ${checkedImages.size} images, descriptive embeds with valid dimensions, canonical URLs, sitemap, robots, redirect, and 404.`,
 )

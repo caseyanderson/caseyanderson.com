@@ -47,7 +47,13 @@ export default function Personal({ posts }: { posts: WorkPost[] }) {
           <p className="text-zinc-600 dark:text-zinc-400">
             Designing and repurposing technologies to activate participatory
             practice, primarily involving explorations of sound, in diverse
-            cultures and communities.
+            cultures and communities.{' '}
+            (<SiteLink
+              href="/about"
+              className="underline hover:text-zinc-950 dark:hover:text-zinc-100"
+            >
+              about
+            </SiteLink>)
           </p>
         </div>
       </section>
