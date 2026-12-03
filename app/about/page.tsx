@@ -31,7 +31,7 @@ export default function AboutPage() {
         activate participatory practice, primarily involving explorations of
         sound, in diverse cultures and communities. Performances, exhibitions,
         and residencies include MOCA - Los Angeles (CA), ISSUE Project Room (NY),
-        STEIM (NL), Atlantic Center for the Arts (FL), Mass MOCA (MA), The Walker
+        STEIM (NL), Atlantic Center for the Arts (FL), MASS MoCA (MA), The Walker
         Art Center (MN), and The Geffen Contemporary at MOCA (CA). In 2025 they
         were selected as a{' '}
         <SiteLink href="https://culture.lacity.gov/programs-and-initiatives/dca-cultural-trailblazers-2025">
@@ -41,7 +41,7 @@ export default function AboutPage() {
       </p>
 
       <p>
-        Over the last two decades they have lead numerous initiatives at the
+        Over the last two decades they have led numerous initiatives at the
         intersection of arts programming and community organization, including
         hybrid web-journal/festivals (the Experimental Music Yearbook, with John
         P. Hastings and Scott Cazan), as well as community arts centers/venues
@@ -54,9 +54,14 @@ export default function AboutPage() {
         <SiteLink href="https://machineproject.com/">
           Machine Project
         </SiteLink>
-        . As an educator they have taught at ArtCenter College of Design and
-        UCLA. They currently live in Los Angeles, California, own and operate the
-        organizational initiative{' '}
+        . As an educator they have taught at ArtCenter College of Design, the
+        University of California, Los Angeles, Arizona State University&apos;s
+        Design School (California Center), and{' '}
+        <SiteLink href="https://www.matenwa.org/">
+          Lekòl Kominote Matènwa
+        </SiteLink>
+        , a community school in rural Haiti. They currently live in Los Angeles,
+        California, own and operate the organizational initiative{' '}
         <SiteLink href="https://www.awave.la/en">a wave</SiteLink>, and teach at{' '}
         <SiteLink href="https://www.kaosnetworkz.com/">KAOS Network</SiteLink>.
       </p>

@@ -135,6 +135,7 @@ const aboutBioLinks = [
   'https://www.gototradeschool.org/en',
   'https://betalevel.com/',
   'https://machineproject.com/',
+  'https://www.matenwa.org/',
   'https://www.awave.la/en',
   'https://www.kaosnetworkz.com/',
 ]
