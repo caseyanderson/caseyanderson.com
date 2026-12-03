@@ -1,5 +1,6 @@
 type SocialLink = {
   label: string
+  accessibleLabel?: string
   link: string
 }
 
@@ -17,7 +18,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
     link: 'https://www.linkedin.com/in/casey-thomas-anderson',
   },
   {
-    label: 'Instagram',
+    label: 'IG',
+    accessibleLabel: 'Instagram',
     link: 'https://www.instagram.com/fakecaseyanderson',
   },
 ]

@@ -1,18 +1,21 @@
 import { SiteLink } from '@/components/site-link'
-import Link from 'next/link'
+import { WorkList } from '@/components/work-list'
 import { EMAIL, SOCIAL_LINKS } from './data'
 import type { WorkPost } from '@/lib/get-work'
 
 function SocialLink({
   children,
   link,
+  accessibleLabel,
 }: {
   children: React.ReactNode
   link: string
+  accessibleLabel?: string
 }) {
   return (
     <SiteLink
       href={link}
+      aria-label={accessibleLabel}
       className="group relative inline-flex shrink-0 items-center gap-[1px] rounded-full bg-zinc-100 px-2.5 py-1 text-sm text-black transition-colors duration-200 hover:bg-zinc-950 hover:text-zinc-50 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
     >
       {children}
@@ -51,24 +54,7 @@ export default function Personal({ posts }: { posts: WorkPost[] }) {
 
       <section>
         <h2 className="mb-3 text-lg font-medium">Work</h2>
-        <div className="flex flex-col space-y-0">
-          {posts.map((post) => (
-            <Link
-              key={post.uid}
-              className="-mx-3 rounded-xl px-3 py-3 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900/80"
-              href={post.link}
-            >
-              <div className="flex flex-col space-y-1">
-                <h3 className="font-normal dark:text-zinc-100">
-                  {post.title}
-                </h3>
-                <p className="text-zinc-500 dark:text-zinc-400">
-                  {post.description}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <WorkList posts={posts} />
       </section>
 
       <section>
@@ -81,7 +67,11 @@ export default function Personal({ posts }: { posts: WorkPost[] }) {
         </p>
         <div className="flex items-center justify-start space-x-3">
           {SOCIAL_LINKS.map((link) => (
-            <SocialLink key={link.label} link={link.link}>
+            <SocialLink
+              key={link.label}
+              link={link.link}
+              accessibleLabel={link.accessibleLabel}
+            >
               {link.label}
             </SocialLink>
           ))}

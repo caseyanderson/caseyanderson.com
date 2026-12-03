@@ -13,6 +13,7 @@ Keep existing slugs unchanged so old links continue to work.
 title: Project title
 description: A short description for the homepage
 order: 1
+tags: [Sound, Technology]
 ---
 
 import { getWorkMetadata } from '@/lib/get-work'
@@ -36,6 +37,31 @@ Next.js page metadata using the existing frontmatter title and description,
 so the browser tab/search metadata and homepage list share one source.
 The root layout adds the `| Casey Anderson` suffix through a title template.
 Frontmatter is not displayed as page content.
+
+### Homepage tag filters
+
+Optional `tags` are a YAML list in each project's frontmatter. Supported labels,
+in filter order, are Sound, Education, Community, Production, Technology,
+Publishing, and Writing. These labels are defined in `lib/work-tags.ts`.
+Unsupported labels cause a build error; projects without tags still appear
+under All.
+
+The homepage starts with All selected. Selecting a tag filters the existing list
+without changing project order. Selecting All or clicking the active tag again
+restores the full list. Filters with no matching projects are omitted.
+Labels display in lowercase. Below 640px, a labeled native select replaces the
+tag buttons; both controls share the same selection when the viewport changes.
+The prototype uses local React state, so the selection is not saved in the URL
+and resets on a full page reload.
+
+Project files are read on the server. Only the interactive work list is a Client
+Component (`components/work-list.tsx`), receiving serializable project metadata.
+The filter follows the Next.js 15 Server/Client Component guidance, React's
+derived-list state pattern, and WAI-ARIA toggle-button semantics:
+
+- https://nextjs.org/docs/15/app/getting-started/server-and-client-components
+- https://react.dev/learn/thinking-in-react
+- https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
 Use one `#` heading for the project title, `##` for sections, and `###` for
 subsections. Their visual sizes and spacing are controlled by
