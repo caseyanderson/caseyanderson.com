@@ -59,7 +59,7 @@ export default function Personal({ posts }: { posts: WorkPost[] }) {
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-medium">Work</h2>
+        <h2 className="mb-3 text-lg font-medium">work</h2>
         <WorkList posts={posts} />
       </section>
 
