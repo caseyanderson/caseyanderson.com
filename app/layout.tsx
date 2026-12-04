@@ -23,11 +23,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Casey Anderson',
-    images: ['/cover.jpg'],
+    images: [
+      {
+        url: '/og.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Casey Anderson demonstrates a white mask while addressing the workshop',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/cover.jpg'],
+    images: ['/og.jpg'],
   },
 }
 

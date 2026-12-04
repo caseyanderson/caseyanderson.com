@@ -104,6 +104,43 @@ assert.ok(
 )
 assert.ok(home.includes('href="/about"'), 'Homepage about link is missing')
 
+const ogImage = home.match(/property="og:image" content="([^"]+)"/)?.[1]
+assert.equal(
+  decodeHtml(ogImage ?? ''),
+  `${siteUrl}/og.jpg`,
+  'Homepage og:image is missing or uses the wrong URL',
+)
+assert.ok(
+  home.includes('property="og:image:width" content="1200"'),
+  'Homepage og:image width is missing',
+)
+assert.ok(
+  home.includes('property="og:image:height" content="630"'),
+  'Homepage og:image height is missing',
+)
+assert.ok(
+  home.includes(
+    'property="og:image:alt" content="Casey Anderson demonstrates a white mask while addressing the workshop"',
+  ),
+  'Homepage og:image alt is missing',
+)
+const twitterImage = home.match(
+  /name="twitter:image" content="([^"]+)"/,
+)?.[1]
+assert.equal(
+  decodeHtml(twitterImage ?? ''),
+  `${siteUrl}/og.jpg`,
+  'Homepage twitter:image is missing or uses the wrong URL',
+)
+const ogResponse = await fetch(new URL('/og.jpg', base))
+assert.equal(ogResponse.status, 200, '/og.jpg: expected HTTP 200')
+assert.equal(
+  ogResponse.headers.get('content-type'),
+  'image/jpeg',
+  '/og.jpg: expected image/jpeg',
+)
+await ogResponse.arrayBuffer()
+
 const about = await get('/about')
 checkLinks(about, '/about')
 checkHeadingHierarchy(about, '/about')
