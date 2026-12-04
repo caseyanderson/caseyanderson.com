@@ -21,7 +21,7 @@ export default function AboutPage() {
           sizes="(max-width: 640px) calc(100vw - 32px), 608px"
           style={{ maxWidth: '100%', height: 'auto', display: 'block' }}
         />
-        <figcaption className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <figcaption className="mt-2 text-sm leading-relaxed text-zinc-400">
           Photograph by Elizabeth Flores
         </figcaption>
       </figure>

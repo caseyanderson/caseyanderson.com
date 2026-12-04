@@ -16,7 +16,7 @@ function SocialLink({
     <SiteLink
       href={link}
       aria-label={accessibleLabel}
-      className="group relative inline-flex shrink-0 items-center gap-[1px] rounded-full bg-zinc-100 px-2.5 py-1 text-sm text-black transition-colors duration-200 hover:bg-zinc-950 hover:text-zinc-50 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+      className="group relative inline-flex shrink-0 items-center gap-[1px] rounded-full bg-zinc-800 px-2.5 py-1 text-sm text-zinc-100 transition-colors duration-200 hover:bg-zinc-700"
     >
       {children}
       <svg
@@ -44,13 +44,13 @@ export default function Personal({ posts }: { posts: WorkPost[] }) {
       <h1 className="sr-only">Casey Anderson</h1>
       <section>
         <div className="flex-1">
-          <p className="text-zinc-600 dark:text-zinc-400">
+          <p className="text-zinc-400">
             Designing and repurposing technologies to activate participatory
             practice, primarily involving explorations of sound, in diverse
             cultures and communities.{' '}
             (<SiteLink
               href="/about"
-              className="underline hover:text-zinc-950 dark:hover:text-zinc-100"
+              className="underline hover:text-zinc-100"
             >
               about
             </SiteLink>)
@@ -65,9 +65,9 @@ export default function Personal({ posts }: { posts: WorkPost[] }) {
 
       <section>
         <h2 className="mb-5 text-lg font-medium">Connect</h2>
-        <p className="mb-5 text-zinc-600 dark:text-zinc-400">
+        <p className="mb-5 text-zinc-400">
           Feel free to contact me at{' '}
-          <a className="underline dark:text-zinc-300" href={`mailto:${EMAIL}`}>
+          <a className="underline text-zinc-300" href={`mailto:${EMAIL}`}>
             {EMAIL}
           </a>
         </p>

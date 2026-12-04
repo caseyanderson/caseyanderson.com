@@ -19,7 +19,7 @@ export function WorkList({ posts }: { posts: WorkPost[] }) {
       <div className="mb-4 flex items-center gap-3 sm:hidden">
         <label
           htmlFor="work-tag-select"
-          className="text-base text-zinc-500 dark:text-zinc-400"
+          className="text-base text-zinc-400"
         >
           filter
         </label>
@@ -32,7 +32,7 @@ export function WorkList({ posts }: { posts: WorkPost[] }) {
               tags.find((tag) => tag === event.target.value) ?? null,
             )
           }
-          className="min-h-11 min-w-40 cursor-pointer rounded-md bg-zinc-100 px-3 text-base text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-zinc-900 dark:text-zinc-100"
+          className="min-h-11 min-w-40 cursor-pointer rounded-md bg-zinc-900 px-3 text-base text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <option value="">all</option>
           {tags.map((tag) => (
@@ -56,7 +56,7 @@ export function WorkList({ posts }: { posts: WorkPost[] }) {
             onClick={() =>
               setSelectedTag(selectedTag === tag ? null : tag)
             }
-            className="min-h-9 cursor-pointer rounded-sm text-sm text-zinc-500 underline-offset-4 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 aria-pressed:text-zinc-950 aria-pressed:underline dark:text-zinc-400 dark:hover:text-zinc-100 dark:aria-pressed:text-zinc-100"
+            className="min-h-9 cursor-pointer rounded-sm text-sm text-zinc-400 underline-offset-4 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-4 aria-pressed:text-zinc-100 aria-pressed:underline"
           >
             {tag?.toLowerCase() ?? 'all'}
           </button>
@@ -70,12 +70,12 @@ export function WorkList({ posts }: { posts: WorkPost[] }) {
         {visiblePosts.map((post) => (
           <li key={post.uid}>
             <Link
-              className="-mx-3 block rounded-xl px-3 py-3 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:hover:bg-zinc-900/80"
+              className="-mx-3 block rounded-xl px-3 py-3 transition-colors hover:bg-zinc-900/80 focus-visible:outline-2 focus-visible:outline-offset-2"
               href={post.link}
             >
               <div className="flex flex-col space-y-1">
-                <h3 className="font-normal dark:text-zinc-100">{post.title}</h3>
-                <p className="text-zinc-500 dark:text-zinc-400">
+                <h3 className="font-normal text-zinc-100">{post.title}</h3>
+                <p className="text-zinc-400">
                   {post.description}
                 </p>
               </div>

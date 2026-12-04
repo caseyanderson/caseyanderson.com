@@ -103,6 +103,14 @@ assert.ok(
   'Homepage content is hidden by an entrance animation',
 )
 assert.ok(home.includes('href="/about"'), 'Homepage about link is missing')
+assert.ok(
+  home.includes('name="color-scheme" content="dark"'),
+  'Homepage color-scheme is not dark',
+)
+assert.ok(
+  !home.includes('Switch to Light theme'),
+  'Theme switch is still present',
+)
 
 const ogImage = home.match(/property="og:image" content="([^"]+)"/)?.[1]
 assert.equal(

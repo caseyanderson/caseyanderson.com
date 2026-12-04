@@ -27,7 +27,7 @@ function Cover({
         style={{ maxWidth: '100%', height: 'auto', display: 'block' }}
       />
       {caption && (
-        <figcaption className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <figcaption className="mt-2 text-sm leading-relaxed text-zinc-400">
           {caption}
         </figcaption>
       )}

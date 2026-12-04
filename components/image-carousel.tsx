@@ -102,14 +102,14 @@ export function ImageCarousel({
             onClick={scrollPrev}
             disabled={!canScrollPrev}
             aria-label="Previous photo"
-            className="min-h-11 cursor-pointer px-2 text-zinc-700 disabled:cursor-default disabled:opacity-35 dark:text-zinc-300"
+            className="min-h-11 cursor-pointer px-2 text-zinc-300 disabled:cursor-default disabled:opacity-35"
           >
             ← Previous
           </button>
           <span
             aria-live="polite"
             aria-atomic="true"
-            className="text-zinc-500 dark:text-zinc-400"
+            className="text-zinc-400"
           >
             Photo {index + 1} of {slides.length}
           </span>
@@ -118,14 +118,14 @@ export function ImageCarousel({
             onClick={scrollNext}
             disabled={!canScrollNext}
             aria-label="Next photo"
-            className="min-h-11 cursor-pointer px-2 text-zinc-700 disabled:cursor-default disabled:opacity-35 dark:text-zinc-300"
+            className="min-h-11 cursor-pointer px-2 text-zinc-300 disabled:cursor-default disabled:opacity-35"
           >
             Next →
           </button>
         </div>
       </div>
       {credit && (
-        <figcaption className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <figcaption className="mt-2 text-sm leading-relaxed text-zinc-400">
           {credit}
         </figcaption>
       )}
