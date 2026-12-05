@@ -169,4 +169,5 @@ attributes are preserved; explicit `target` values override the default.
 Run `npm run lint`, `npm run typecheck`, and `npm run build`.
 Preview with `npm start` (or `npm start -- --port 3002` alongside development),
 then run `npm run test:smoke -- http://localhost:3002`.
-Check the light/dark themes and mobile layout in a browser before deployment.
+Check the mobile layout in a browser before deployment. The site is dark-only,
+so it should look identical with the OS set to light or dark.
