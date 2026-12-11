@@ -1,18 +1,34 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import type { WorkPost } from '@/lib/get-work'
 import { WORK_TAGS, type WorkTag } from '@/lib/work-tags'
 
-export function WorkList({ posts }: { posts: WorkPost[] }) {
-  const [selectedTag, setSelectedTag] = useState<WorkTag | null>(null)
+export function WorkList({
+  posts,
+  selectedTag,
+}: {
+  posts: WorkPost[]
+  selectedTag: WorkTag | null
+}) {
+  const pathname = usePathname()
+  const router = useRouter()
   const tags = WORK_TAGS.filter((tag) =>
     posts.some((post) => post.tags.includes(tag)),
   )
   const visiblePosts = selectedTag
     ? posts.filter((post) => post.tags.includes(selectedTag))
     : posts
+
+  function selectTag(tag: WorkTag | null) {
+    const params = new URLSearchParams()
+    if (tag) {
+      params.set('tag', tag.toLowerCase())
+    }
+    const query = params.toString()
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false })
+  }
 
   return (
     <>
@@ -27,11 +43,12 @@ export function WorkList({ posts }: { posts: WorkPost[] }) {
           id="work-tag-select"
           value={selectedTag ?? ''}
           aria-controls="work-results"
-          onChange={(event) =>
-            setSelectedTag(
-              tags.find((tag) => tag === event.target.value) ?? null,
-            )
-          }
+          onChange={(event) => {
+            const value = event.target.value.toLowerCase()
+            const nextTag =
+              WORK_TAGS.find((tag) => tag.toLowerCase() === value) ?? null
+            selectTag(nextTag)
+          }}
           className="min-h-11 min-w-40 cursor-pointer rounded-md bg-zinc-900 px-3 text-base text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <option value="">all</option>
@@ -53,9 +70,7 @@ export function WorkList({ posts }: { posts: WorkPost[] }) {
             type="button"
             aria-pressed={selectedTag === tag}
             aria-controls="work-results"
-            onClick={() =>
-              setSelectedTag(selectedTag === tag ? null : tag)
-            }
+            onClick={() => selectTag(selectedTag === tag ? null : tag)}
             className="min-h-9 cursor-pointer rounded-sm text-sm text-zinc-400 underline-offset-4 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-4 aria-pressed:text-zinc-100 aria-pressed:underline"
           >
             {tag?.toLowerCase() ?? 'all'}

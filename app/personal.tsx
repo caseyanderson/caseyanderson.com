@@ -2,6 +2,7 @@ import { SiteLink } from '@/components/site-link'
 import { WorkList } from '@/components/work-list'
 import { EMAIL, SOCIAL_LINKS } from './data'
 import type { WorkPost } from '@/lib/get-work'
+import type { WorkTag } from '@/lib/work-tags'
 
 function SocialLink({
   children,
@@ -38,7 +39,13 @@ function SocialLink({
   )
 }
 
-export default function Personal({ posts }: { posts: WorkPost[] }) {
+export default function Personal({
+  posts,
+  selectedTag,
+}: {
+  posts: WorkPost[]
+  selectedTag: WorkTag | null
+}) {
   return (
     <main className="space-y-24">
       <h1 className="sr-only">Casey Anderson</h1>
@@ -60,7 +67,7 @@ export default function Personal({ posts }: { posts: WorkPost[] }) {
 
       <section>
         <h2 className="mb-3 text-lg font-medium">work</h2>
-        <WorkList posts={posts} />
+        <WorkList posts={posts} selectedTag={selectedTag} />
       </section>
 
       <section>
