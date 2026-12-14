@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { ConnectSection } from '@/components/connect-section'
 import { SiteLink } from '@/components/site-link'
 import aboutPhoto from '@/public/images/illuminated-heritage-masks/dsc04865.jpg'
 
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <article>
+    <>
+      <article>
       <h1>about</h1>
 
       <figure style={{ margin: 0 }}>
@@ -66,5 +68,7 @@ export default function AboutPage() {
         <SiteLink href="https://www.kaosnetworkz.com/">KAOS Network</SiteLink>.
       </p>
     </article>
+      <ConnectSection className="not-prose mt-24" />
+    </>
   )
 }
