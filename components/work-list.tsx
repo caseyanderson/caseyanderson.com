@@ -22,6 +22,8 @@ export function WorkList({
     : posts
 
   function selectTag(tag: WorkTag | null) {
+    if (tag === selectedTag) return
+
     const params = new URLSearchParams()
     if (tag) {
       params.set('tag', tag.toLowerCase())
@@ -70,7 +72,7 @@ export function WorkList({
             type="button"
             aria-pressed={selectedTag === tag}
             aria-controls="work-results"
-            onClick={() => selectTag(selectedTag === tag ? null : tag)}
+            onClick={() => selectTag(tag)}
             className="min-h-9 cursor-pointer rounded-sm text-sm text-zinc-400 underline-offset-4 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-4 aria-pressed:text-zinc-100 aria-pressed:underline"
           >
             {tag?.toLowerCase() ?? 'all'}
