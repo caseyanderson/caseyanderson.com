@@ -56,16 +56,26 @@ export default function AboutPage() {
         <SiteLink href="https://machineproject.com/">
           Machine Project
         </SiteLink>
-        . As an educator they have taught at ArtCenter College of Design, the
+        .
+      </p>
+
+      <p>
+        As an educator they have taught at ArtCenter College of Design, the
         University of California, Los Angeles, Arizona State University&apos;s
         Design School (California Center), and{' '}
         <SiteLink href="https://www.matenwa.org/">
           Lekòl Kominote Matènwa
         </SiteLink>
-        , a community school in rural Haiti. They currently live in Los Angeles,
+        , a community school in rural Haiti.
+      </p>
+
+      <p>
+        They currently live in Los Angeles,
         California, own and operate the organizational initiative{' '}
-        <SiteLink href="https://www.awave.la/en">a wave</SiteLink>, and teach at{' '}
-        <SiteLink href="https://www.kaosnetworkz.com/">KAOS Network</SiteLink>.
+        <SiteLink href="https://www.awave.la/en">a wave</SiteLink>, teach at{' '}
+        <SiteLink href="https://www.kaosnetworkz.com/">KAOS Network</SiteLink>,
+        and work as a Show Audio Designer for{' '}
+        <SiteLink href="https://meowwolf.com/visit/los-angeles">Meow Wolf</SiteLink>.
       </p>
     </article>
       <ConnectSection className="not-prose mt-24" />
