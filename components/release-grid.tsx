@@ -31,6 +31,7 @@ export function ReleaseGrid({
             <SiteLink
               href={release.href}
               className="group block"
+              showNewTabIndicator={false}
               aria-label={`${release.number} ${release.title}`}
             >
               <span className="block aspect-square">
