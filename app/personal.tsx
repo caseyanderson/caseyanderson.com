@@ -25,7 +25,7 @@ export default function Personal({
               className="text-zinc-100 transition-colors hover:text-zinc-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500"
             >
               (
-              <span className="underline underline-offset-4">about</span>
+              <span className="underline underline-offset-4">more info...</span>
               )
             </SiteLink>
           </p>
