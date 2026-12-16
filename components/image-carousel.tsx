@@ -1,13 +1,30 @@
 'use client'
 
 import Image, { type StaticImageData } from 'next/image'
-import useEmblaCarousel from 'embla-carousel-react'
-import { useCallback, useEffect, useState } from 'react'
-import type { KeyboardEvent } from 'react'
+import { useMemo, useRef, useState } from 'react'
+import Lightbox, { type ControllerRef, type RenderSlideProps } from 'yet-another-react-lightbox'
+import Inline from 'yet-another-react-lightbox/plugins/inline'
+import 'yet-another-react-lightbox/styles.css'
 
 type CarouselSlide = {
   image: StaticImageData
   alt: string
+}
+
+function SlideImage({ slide, rect }: RenderSlideProps) {
+  const width = Math.min(rect.width, (rect.height / (slide.height || 1)) * (slide.width || 1))
+  const height = Math.min(rect.height, (rect.width / (slide.width || 1)) * (slide.height || 1))
+
+  return (
+    <Image
+      src={slide.src}
+      alt={slide.alt || ''}
+      width={slide.width}
+      height={slide.height}
+      sizes={`${Math.ceil(width)}px`}
+      style={{ width, height, objectFit: 'contain', display: 'block', margin: 0 }}
+    />
+  )
 }
 
 export function ImageCarousel({
@@ -19,104 +36,64 @@ export function ImageCarousel({
   label: string
   credit?: string
 }) {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start' })
   const [index, setIndex] = useState(0)
-  const [canScrollPrev, setCanScrollPrev] = useState(false)
-  const [canScrollNext, setCanScrollNext] = useState(true)
-
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return
-    setIndex(emblaApi.selectedScrollSnap())
-    setCanScrollPrev(emblaApi.canScrollPrev())
-    setCanScrollNext(emblaApi.canScrollNext())
-  }, [emblaApi])
-
-  useEffect(() => {
-    if (!emblaApi) return
-    onSelect()
-    emblaApi.on('select', onSelect).on('reInit', onSelect)
-    return () => {
-      emblaApi.off('select', onSelect).off('reInit', onSelect)
-    }
-  }, [emblaApi, onSelect])
-
-  const scrollPrev = useCallback(() => {
-    emblaApi?.scrollPrev()
-  }, [emblaApi])
-
-  const scrollNext = useCallback(() => {
-    emblaApi?.scrollNext()
-  }, [emblaApi])
-
-  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.target !== event.currentTarget) return
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault()
-      scrollPrev()
-    }
-    if (event.key === 'ArrowRight') {
-      event.preventDefault()
-      scrollNext()
-    }
-  }
+  const [open, setOpen] = useState(false)
+  const controller = useRef<ControllerRef>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const images = useMemo(() => slides.map(({ image, alt }) => ({
+    src: image.src,
+    width: image.width,
+    height: image.height,
+    alt,
+  })), [slides])
 
   return (
     <figure style={{ margin: 0 }}>
       <div role="region" aria-roledescription="carousel" aria-label={label}>
-        <div
-          ref={emblaRef}
-          tabIndex={0}
-          aria-label="Photos; use left and right arrow keys to browse"
-          className="overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500"
-          onKeyDown={onKeyDown}
-        >
-          <div className="flex">
-            {slides.map((slide, slideIndex) => (
-              <div
-                key={slide.image.src}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${slideIndex + 1} of ${slides.length}`}
-                className="aspect-[3/2] min-w-0 flex-[0_0_100%]"
+        <Lightbox
+          plugins={[Inline]}
+          slides={images}
+          index={index}
+          inline={{ style: { aspectRatio: '3 / 2', width: '100%' } }}
+          carousel={{ finite: true, padding: 0, spacing: 0, imageFit: 'contain' }}
+          controller={{ ref: controller, aria: true }}
+          styles={{ container: { backgroundColor: 'transparent' } }}
+          on={{ view: ({ index: current }) => setIndex(current) }}
+          render={{
+            slide: SlideImage,
+            buttonPrev: () => null,
+            buttonNext: () => null,
+            slideContainer: ({ children, slide }) => (
+              <button
+                ref={slide === images[index] ? trigger : undefined}
+                type="button"
+                aria-label={`Enlarge image: ${slide.alt}`}
+                aria-haspopup="dialog"
+                onClick={() => setOpen(true)}
+                className="flex h-full w-full cursor-pointer items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-500"
               >
-                <Image
-                  src={slide.image}
-                  alt={slide.alt}
-                  loading="lazy"
-                  sizes="(max-width: 640px) calc(100vw - 32px), 608px"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    display: 'block',
-                    margin: 0,
-                  }}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
+                {children}
+              </button>
+            ),
+          }}
+        />
         <div className="mt-3 flex items-center justify-between gap-4 text-sm">
           <button
             type="button"
-            onClick={scrollPrev}
-            disabled={!canScrollPrev}
+            onClick={() => controller.current?.prev()}
+            disabled={index === 0}
             aria-label="Previous photo"
             className="min-h-11 cursor-pointer px-2 text-zinc-300 disabled:cursor-default disabled:opacity-35"
           >
             ← Previous
           </button>
-          <span
-            aria-live="polite"
-            aria-atomic="true"
-            className="text-zinc-400"
-          >
+          <span aria-live="polite" aria-atomic="true" className="text-zinc-400">
             Photo {index + 1} of {slides.length}
           </span>
           <button
             type="button"
-            onClick={scrollNext}
-            disabled={!canScrollNext}
+            onClick={() => controller.current?.next()}
+            disabled={index === slides.length - 1}
             aria-label="Next photo"
             className="min-h-11 cursor-pointer px-2 text-zinc-300 disabled:cursor-default disabled:opacity-35"
           >
@@ -129,6 +106,19 @@ export function ImageCarousel({
           {credit}
         </figcaption>
       )}
+      <Lightbox
+        open={open}
+        close={() => setOpen(false)}
+        slides={images}
+        index={index}
+        carousel={{ finite: true, imageFit: 'contain' }}
+        controller={{ aria: true, closeOnBackdropClick: true }}
+        on={{
+          view: ({ index: current }) => setIndex(current),
+          exited: () => trigger.current?.focus(),
+        }}
+        render={{ slide: SlideImage }}
+      />
     </figure>
   )
 }
