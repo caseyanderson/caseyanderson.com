@@ -73,9 +73,20 @@ function YouTube(props: VideoProps) {
   return <VideoEmbed {...props} />
 }
 
-function Vimeo(props: VideoProps) {
+function Vimeo({ src, ...props }: VideoProps) {
+  const url = new URL(src)
+  for (const parameter of ['title', 'byline', 'portrait']) {
+    if (!url.searchParams.has(parameter)) {
+      url.searchParams.set(parameter, '0')
+    }
+  }
+
   return (
-    <VideoEmbed {...props} allow="autoplay; fullscreen; picture-in-picture" />
+    <VideoEmbed
+      {...props}
+      src={url.toString()}
+      allow="autoplay; fullscreen; picture-in-picture"
+    />
   )
 }
 
