@@ -124,6 +124,24 @@ function Bandcamp({
   )
 }
 
+function Audio({ src, title }: { src: string; title: string }) {
+  if (!title.trim()) throw new Error('Add a descriptive title to Audio.')
+
+  return (
+    <audio
+      src={src}
+      controls
+      preload="metadata"
+      aria-label={title}
+      className="block w-full"
+    >
+      <SiteLink href={src} download>
+        Download {title}
+      </SiteLink>
+    </audio>
+  )
+}
+
 const components = {
   a: SiteLink,
   Cover,
@@ -132,6 +150,7 @@ const components = {
   YouTube,
   Vimeo,
   Bandcamp,
+  Audio,
 } satisfies MDXComponents
 
 export function useMDXComponents(): MDXComponents {
